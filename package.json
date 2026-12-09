@@ -1,0 +1,25 @@
+{
+  "name": "word-quizzer",
+  "version": "1.0.0",
+  "description": "An interactive academic vocabulary quiz web application featuring an Express.js backend proxy that queries WordsAPI (via RapidAPI) with optional Canvas LMS assignment word loading, dynamic multiple-choice distractors, and live score tracking.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aszm101cs4/word-quizzer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aszm101cs4/word-quizzer/issues"
+  },
+  "homepage": "https://github.com/aszm101cs4/word-quizzer#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
