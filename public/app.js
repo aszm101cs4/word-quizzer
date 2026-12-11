@@ -85,9 +85,9 @@ async function handleLoadCanvasWords() {
         }
 
         state.wordPool = [...new Set([...data.words, ...DEFAULT_WORD_BANK])];
-        canvasStatus.textContent = `Merged ${data.words.length} Canvas words into quiz pool.`;
+        canvasStatus.textContent = `Merged ${data.words.length} Canvas words into quiz pool`;
     } catch (err) {
-        canvasStatus.textContent = `${err.message}. Using built-in academic word bank.`;
+        canvasStatus.textContent = `${err.message}. Using built-in academic word bank`;
     } finally {
         loadCanvasBtn.disabled = false;
     }
