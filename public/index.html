@@ -8,9 +8,81 @@
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <main>
-        <h1>Word Quizzer</h1>
-    </main>
+    <div class="container">
+        <header class="header">
+            <h1>Word Quizzer</h1>
+            <p>Interactive Academic Vocabulary Quiz</p>
+        </header>
+
+        <section id="setup-panel" class="card">
+            <h2>Configure Quiz Round</h2>
+
+            <div class="controls-row">
+                <label class="field">
+                    <span>Question Mode</span>
+                    <select id="mode-select">
+                        <option value="definition">Match Definition to Word</option>
+                        <option value="partOfSpeech">Identify Part of Speech</option>
+                        <option value="synonym">Find Matching Synonym</option>
+                    </select>
+                </label>
+
+                <!-- WIP: add slider for number of questions-->
+                <label class="field">
+                    <span>Questions</span>
+                    <select id="count-select">
+                        <option value="5">5 Questions</option>
+                        <option value="8" selected>8 Questions</option>
+                        <option value="10">10 Questions</option>
+                    </select>
+                </label>
+            </div>
+
+            <details class="canvas-box">
+                <summary>Optional: Extract Words from Canvas LMS</summary>
+                <div class="canvas-grid">
+                    <input type="text" id="canvas-domain" placeholder="Domain (e.g., school.instructure.com)">
+                    <input type="password" id="canvas-token" placeholder="Personal Access Token">
+                </div>
+                <button type="button" id="load-canvas-btn" class="btn-secondary">Load Canvas Words</button>
+                <p id="canvas-status" class="helper-text"></p>
+            </details>
+
+            <button type="button" id="start-btn" class="btn-primary">Start Quiz</button>
+        </section>
+        
+        <p id="loading-text" class="status-banner hidden">Fetching word entries and building questions...</p>
+        <div id="error-box" class="error-box hidden"></div>
+
+        <main id="quiz-panel" class="card hidden">
+            <div class="stats-bar">
+                <span id="progress-label">Question 1 / 8</span>
+                <span id="score-label">Score: 0</span>
+                <span id="streak-label">Streak: 0</span>
+            </div>
+
+            <div class="question-block">
+                <span id="question-badge" class="badge">Definition Match</span>
+                <h2 id="question-prompt">Loading prompt...</h2>
+                <p id="question-subtext" class="helper-text"></p>
+            </div>
+
+            <div id="choices-grid" class="choices-grid"></div>
+
+            <div id="feedback-box" class="feedback-box hidden">
+                <p id="feedback-text"></p>
+                <button type="button" id="next-btn" class="btn-primary">Next Question</button>
+            </div>
+        </main>
+        
+        <section id="summary-panel" class="card hidden">
+            <h2>Round Complete</h2>
+            <p id="final-score" class="summary-score"></p>
+            <p id="final-accuracy" class="helper-text"></p>
+            <button type="button" id="play-again-btn" class="btn-primary">Play Another Round</button>
+        </section>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>
