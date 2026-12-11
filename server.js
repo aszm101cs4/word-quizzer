@@ -10,7 +10,13 @@ app.use(express.static(path.join(__dirname, 'public'))); // configure server to 
 // fetch word entry from Free Dictionary API
 async function fetchDictionaryWord(word) {
     const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
-    const res = await fetch(url, { method: 'GET' });
+    const res = await fetch(url, {
+        method: 'GET',
+        headers: {
+            // identify application when calling Free Dictionary API (workaround attempt at Vercel block)
+            'User-Agent': 'WordQuizzerApp/1.0'
+        }
+    });
 
     if (!res.ok) {
         return { error: `dictionary lookup failed with status ${res.status}`, status: res.status };
@@ -20,7 +26,7 @@ async function fetchDictionaryWord(word) {
     const firstEntry = Array.isArray(entries) ? entries[0] : null;
     const meanings = Array.isArray(firstEntry?.meanings) ? firstEntry.meanings : [];
 
-    // pick first meaning that has both part of speech + definition text
+    // pick first meaning that has both part of speech and definition text
     let chosenPos = '';
     let chosenDef = '';
     const synonyms = new Set();
